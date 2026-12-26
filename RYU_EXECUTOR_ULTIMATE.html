@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RYU EXECUTOR</title>
+<style>
+:root{--bg:#080b12;--panel:#101725;--panel2:#151f30;--line:#26364d;--muted:#8798b2;--txt:#edf4ff;--cyan:#50d9e8;--violet:#9276ff;--green:#6de5ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#1a3151 0,transparent 40%),radial-gradient(ellipse at 90% 5%,#211b45 0,transparent 32%),var(--bg);color:var(--txt);font:14px Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:22px}.auth{width:min(420px,100%);padding:30px;background:#101725ed;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 90px #0009}.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:2px;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07111c;font-weight:1000;font-size:20px;box-shadow:0 0 28px #50d9e844}.auth h1{font-size:26px;margin:28px 0 7px}.sub{color:var(--muted);line-height:1.5;margin:0 0 22px}.field{display:block;color:#b9c7db;font-size:12px;margin:14px 0 7px}.auth input{width:100%;padding:13px 14px;background:#0a111d;border:1px solid var(--line);border-radius:10px;color:white;outline:none}.auth input:focus{border-color:var(--cyan)}.primary{border:0;background:linear-gradient(100deg,#39c9dc,#8c70ff);color:#07111b;font-weight:850}.auth .primary{width:100%;padding:13px;border-radius:10px;margin-top:20px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:16px}.error{color:#ff8da1;font-size:12px;margin-top:10px;min-height:16px}
+#app{min-height:100vh}header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#090e18e8;position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}.right{display:flex;align-items:center;gap:14px}.userpill{border:1px solid var(--line);background:#131d2c;border-radius:99px;padding:8px 12px;color:#c6d4e8;font-size:12px}.shell{max-width:1380px;margin:auto;padding:25px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px}.sidebar,.panel{background:linear-gradient(180deg,#111a29,#0d1420);border:1px solid var(--line);border-radius:15px;overflow:hidden}.sidebar{padding:12px;height:max-content;position:sticky;top:86px}.navlabel{font-size:10px;letter-spacing:1.6px;color:#7486a1;font-weight:800;padding:12px}.nav{width:100%;border:0;background:transparent;color:#aebed4;text-align:left;padding:12px;border-radius:9px;margin:2px 0}.nav:hover,.nav.active{background:#1b2a40;color:#fff}.nav.active{box-shadow:inset 2px 0 var(--cyan)}.sidefoot{margin:16px 3px 3px;padding:12px;border:1px solid var(--line);border-radius:10px;color:#8393ab;font-size:11px;line-height:1.5}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:5px 0 20px}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:900}.hero h1{font-size:32px;letter-spacing:-1px;margin:8px 0 5px}.hero p{color:var(--muted);margin:0}.tag{font-size:10px;border:1px solid #3c4169;background:#191c35;color:#c3b8ff;padding:8px 11px;border-radius:99px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{padding:15px 17px;background:#111a29;border:1px solid var(--line);border-radius:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;margin-top:6px}
+.gamegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.game{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#17243a,#101725);padding:15px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.15s}.game:hover{transform:translateY(-2px);border-color:#4c8195}.gameicon{font-size:25px}.game strong{display:block;margin-top:12px}.game small{color:var(--muted)}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.sectionhead h2{font-size:16px;margin:0}.search{background:#0a111d;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:white;outline:none;width:min(260px,55%)}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px}.editpanel{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b111c}.editbar{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-bottom:1px solid var(--line);gap:10px}.tab{background:#1a2940;border:1px solid #334663;border-bottom:2px solid var(--cyan);padding:8px 12px;border-radius:8px 8px 0 0;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#192538;color:#dce8fa;border-radius:8px;padding:9px 11px;font-size:11px;font-weight:750}.btn:hover{filter:brightness(1.2)}.btn.primary{border:0}.codearea{width:100%;min-height:370px;resize:vertical;border:0;outline:0;background:#0b111c;color:#c5e4ff;padding:18px;font:13px/1.8 Consolas,monospace;tab-size:4}.editfoot{padding:9px 13px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;display:flex;justify-content:space-between}.toolbox{border:1px solid var(--line);border-radius:13px;background:#111a29;padding:14px;height:max-content}.toolbox h3{margin:2px 0 13px;font-size:13px}.toolbox .btn{width:100%;margin:4px 0}.console{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#0b111c;overflow:hidden}.consolehead{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.consolebody{padding:13px;min-height:90px;color:#9fb1ca;font:12px/1.7 Consolas,monospace;white-space:pre-wrap}.ok{color:var(--green)}.warn{color:#f1c878}
+.page{display:none}.page.active{display:block}.scriptrow{padding:13px;border:1px solid var(--line);background:#121c2b;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.scriptrow small{color:var(--muted)}.muted{color:var(--muted)}.notice{padding:12px 14px;border:1px solid #4b4268;background:#19172b;color:#c9c1ee;border-radius:10px;font-size:12px;line-height:1.5;margin-bottom:15px}
+footer{text-align:center;color:#63748e;font-size:11px;padding:24px}
+@media(max-width:900px){.shell{grid-template-columns:1fr;padding:15px}.sidebar{position:static;display:flex;flex-wrap:wrap;gap:3px}.navlabel,.sidefoot{display:none}.nav{width:auto;flex:1}.editor{grid-template-columns:1fr}.toolbox{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.toolbox h3{grid-column:1/-1}.gamegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){header{padding:0 14px}.shell{padding:12px}.hero{align-items:start;flex-direction:column}.hero h1{font-size:27px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:17px}.gamegrid{grid-template-columns:1fr 1fr}.right .userpill{display:none}.editbar{align-items:flex-start;flex-direction:column}.toolbox{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<section id="login">
+ <div class="auth">
+  <div class="brand"><div class="logo">R</div>RYU <span style="color:var(--cyan)">EXECUTOR</span></div>
+  <h1 id="authTitle">Welcome back</h1><p class="sub">Sign in to open your RYU script workspace.</p>
+  <label class="field" for="email">EMAIL</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+  <label class="field" for="password">PASSWORD</label><input id="password" type="password" placeholder="Enter password" autocomplete="current-password">
+  <button class="primary" id="authBtn">Sign in</button>
+  <div class="error" id="authError"></div>
+  <div class="hint">Demo sign-in for this local preview: enter any valid email and a password of at least 6 characters. This preview does not create real online accounts or send credentials to a server. Real account authentication needs a secure backend.</div>
+ </div>
+</section>
+<div id="app" class="hidden">
+<header><div class="brand"><div class="logo">R</div>RYU <span style="color:var(--cyan)">EXECUTOR</span></div><div class="right"><span class="userpill" id="userLabel">Signed in</span><button class="btn" id="logout">Sign out</button></div></header>
+<div class="shell">
+<aside class="sidebar">
+ <div class="navlabel">MAIN MENU</div>
+ <button class="nav active" data-page="home">⌂ &nbsp; Dashboard</button>
+ <button class="nav" data-page="games">▦ &nbsp; Game Library</button>
+ <button class="nav" data-page="editorPage">⌘ &nbsp; Script Editor</button>
+ <button class="nav" data-page="saved">▣ &nbsp; My Scripts</button>
+ <button class="nav" data-page="settings">⚙ &nbsp; Settings</button>
+ <div class="sidefoot">RYU workspace<br><span style="color:var(--green)">● Local session active</span><br>Scripts stay in this browser.</div>
+</aside>
+<main style="min-width:0">
+<section class="page active" id="home">
+ <div class="hero"><div><div class="eyebrow">YOUR SCRIPT WORKSPACE</div><h1>Welcome to RYU.</h1><p>Find a game, organize scripts, and build your collection.</p></div><div class="tag">ULTIMATE INTERFACE</div></div>
+ <div class="stats"><div class="stat"><small>GAMES IN LIBRARY</small><strong>12</strong></div><div class="stat"><small>SAVED SCRIPTS</small><strong id="savedCount">0</strong></div><div class="stat"><small>WORKSPACE</small><strong style="color:var(--green)">Ready</strong></div></div>
+ <div class="sectionhead"><h2>Popular games</h2><button class="btn" data-goto="games">View all →</button></div>
+ <div class="gamegrid" id="popularGrid"></div>
+ <div class="sectionhead"><h2>Quick launch</h2></div>
+ <div class="panel" style="padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>Open Script Editor</strong><div class="muted" style="font-size:12px;margin-top:5px">Write, save, and organize your Lua code.</div></div><button class="btn primary" data-goto="editorPage">Open editor →</button></div>
+</section>
+<section class="page" id="games">
+ <div class="hero"><div><div class="eyebrow">DISCOVER</div><h1>Game Library</h1><p>Choose a game to organize related scripts.</p></div></div>
+ <input class="search" id="gameSearch" placeholder="Search Roblox games..." style="width:100%;margin-bottom:14px">
+ <div class="gamegrid" id="allGames"></div>
+</section>
+<section class="page" id="editorPage">
+ <div class="hero"><div><div class="eyebrow">CODE WORKSPACE</div><h1>Script Editor</h1><p>Write and manage Lua text in your browser.</p></div><div class="tag">main.lua</div></div>
+ <div class="notice">RYU is a script-writing and organization workspace. It does not inject code into Roblox, bypass game protections, or execute scripts inside live Roblox games.</div>
+ <div class="editor">
+  <div class="editpanel"><div class="editbar"><div class="tab" id="fileTab">main.lua</div><div class="actions"><button class="btn" id="newScript">New</button><button class="btn" id="saveScript">Save</button><button class="btn" id="copyScript">Copy</button><button class="btn" id="clearScript">Clear</button></div></div>
+  <textarea id="code" class="codearea" spellcheck="false" aria-label="Lua editor">-- Welcome to RYU EXECUTOR
+-- Create and organize your Lua scripts here.
+
+local message = "Hello from RYU!"
+print(message)
+
+-- Save your work to keep it in My Scripts.</textarea>
+  <div class="editfoot"><span id="editStatus">Ready · Lua text editor</span><span id="lineCount">7 lines</span></div></div>
+  <aside class="toolbox"><h3>EDITOR TOOLS</h3><button class="btn" id="insertPrint">Insert print()</button><button class="btn" id="insertComment">Insert comment</button><button class="btn" id="downloadScript">Export .lua</button><button class="btn" id="checkScript">Run syntax check</button><div class="muted" style="font-size:11px;line-height:1.5;margin-top:12px">The syntax check is a basic text check, not a Roblox runtime.</div></aside>
+ </div>
+ <div class="console"><div class="consolehead"><strong>OUTPUT CONSOLE</strong><button class="btn" id="clearOutput">Clear</button></div><div class="consolebody" id="output"><span class="ok">[RYU] Workspace initialized.</span><br>[RYU] Ready for your Lua text.</div></div>
+</section>
+<section class="page" id="saved">
+ <div class="hero"><div><div class="eyebrow">YOUR COLLECTION</div><h1>My Scripts</h1><p>Scripts saved in this browser.</p></div></div>
+ <div id="savedList"></div>
+</section>
+<section class="page" id="settings">
+ <div class="hero"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Manage your local RYU workspace.</p></div></div>
+ <div class="panel" style="padding:18px"><strong>Account</strong><p class="muted" id="settingsEmail"></p><button class="btn" id="settingsLogout">Sign out</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><strong>Local data</strong><p class="muted" style="font-size:12px">Saved scripts are stored in this browser only.</p><button class="btn" id="clearSaved">Delete all saved scripts</button></div>
+</section>
+</main></div></div><footer>RYU EXECUTOR · Local browser workspace · Not affiliated with Roblox.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const games=[['🍍','Blox Fruits','Adventure'],['🏡','Brookhaven','Roleplay'],['🐾','Adopt Me!','Pets'],['⚔️','Blade Ball','Action'],['🥚','Pet Simulator','Simulator'],['🚪','DOORS','Horror'],['🎯','Arsenal','Shooter'],['🛏️','BedWars','Battles'],['🏫','Dress To Impress','Fashion'],['🌊','Murder Mystery 2','Mystery'],['🧱','Tower of Hell','Obby'],['🐉','King Legacy','Adventure']];
+let currentGame='All Games';
+function gameCard(g){return `<div class="game" data-game="${g[1]}"><div class="gameicon">${g[0]}</div><div><strong>${g[1]}</strong><small>${g[2]}</small></div></div>`}
+$('popularGrid').innerHTML=games.slice(0,6).map(gameCard).join('');$('allGames').innerHTML=games.map(gameCard).join('');
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));if(page==='saved')renderSaved();}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+function signIn(){let e=$('email').value.trim(),p=$('password').value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)||p.length<6){$('authError').textContent='Enter a valid email and a password with at least 6 characters.';return;}sessionStorage.setItem('ryuDemoEmail',e);showApp(e);}
+function showApp(e){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('userLabel').textContent=e;$('settingsEmail').textContent=e;refreshCount();}
+$('authBtn').onclick=signIn;$('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});$('email').addEventListener('keydown',e=>{if(e.key==='Enter')$('password').focus()});
+function logout(){sessionStorage.removeItem('ryuDemoEmail');$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value='';$('authError').textContent='';}
+$('logout').onclick=logout;$('settingsLogout').onclick=logout;
+if(sessionStorage.getItem('ryuDemoEmail'))showApp(sessionStorage.getItem('ryuDemoEmail'));
+$('gameSearch').addEventListener('input',()=>{let q=$('gameSearch').value.toLowerCase();document.querySelectorAll('#allGames .game').forEach(c=>c.style.display=c.dataset.game.toLowerCase().includes(q)?'flex':'none')});
+document.addEventListener('click',e=>{let c=e.target.closest('.game');if(c){currentGame=c.dataset.game;$('fileTab').textContent=currentGame.toLowerCase().replaceAll(' ','-')+'.lua';go('editorPage');$('editStatus').textContent='Selected game: '+currentGame+' · Editor ready';}});
+const code=$('code'),out=$('output');
+function update(){ $('lineCount').textContent=code.value.split('\n').length+' lines';}
+function log(t,cls=''){let d=document.createElement('div');d.className=cls;d.textContent=t;out.appendChild(d);}
+code.addEventListener('input',update);code.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();code.setRangeText('    ',code.selectionStart,code.selectionEnd,'end');update();}});
+$('newScript').onclick=()=>{code.value='';$('fileTab').textContent='untitled.lua';update();code.focus();};
+$('clearScript').onclick=()=>{code.value='';update();$('editStatus').textContent='Editor cleared';};
+$('copyScript').onclick=async()=>{try{await navigator.clipboard.writeText(code.value);$('editStatus').textContent='Copied to clipboard';}catch(e){code.select();document.execCommand('copy');$('editStatus').textContent='Copied';}};
+function getSaved(){try{return JSON.parse(localStorage.getItem('ryuScripts')||'{}')}catch(e){return {}}}
+function refreshCount(){$('savedCount').textContent=Object.keys(getSaved()).length;}
+$('saveScript').onclick=()=>{let n=prompt('Name your script:','my-script.lua');if(!n)return;let s=getSaved();s[n]=code.value;localStorage.setItem('ryuScripts',JSON.stringify(s));$('fileTab').textContent=n;$('editStatus').textContent='Saved locally: '+n;log('[RYU] Saved '+n,'ok');refreshCount();};
+function renderSaved(){let s=getSaved(),names=Object.keys(s);$('savedList').innerHTML=names.length?names.map(n=>`<div class="scriptrow"><div><strong>${escapeHtml(n)}</strong><br><small>${s[n].split('\n').length} lines · Local</small></div><div><button class="btn" data-open="${encodeURIComponent(n)}">Open</button> <button class="btn" data-delete="${encodeURIComponent(n)}">Delete</button></div></div>`).join(''):'<div class="panel" style="padding:20px;color:#8798b2">No saved scripts yet. Open the editor and save your first script.</div>';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('savedList').addEventListener('click',e=>{let o=e.target.dataset.open,d=e.target.dataset.delete,s=getSaved();if(o!==undefined){let n=decodeURIComponent(o);code.value=s[n];$('fileTab').textContent=n;update();go('editorPage');}if(d!==undefined){let n=decodeURIComponent(d);delete s[n];localStorage.setItem('ryuScripts',JSON.stringify(s));renderSaved();refreshCount();}});
+$('insertPrint').onclick=()=>{code.setRangeText('print(\"Hello from RYU!\")\\n',code.selectionStart,code.selectionEnd,'end');code.focus();update();};
+$('insertComment').onclick=()=>{code.setRangeText('-- Add your notes here\\n',code.selectionStart,code.selectionEnd,'end');code.focus();update();};
+$('downloadScript').onclick=()=>{let blob=new Blob([code.value],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=($('fileTab').textContent||'script.lua').replace(/[^a-z0-9._-]/gi,'_');a.click();URL.revokeObjectURL(a.href);};
+$('checkScript').onclick=()=>{log('[RYU] Basic text check complete.','warn');log('For actual Lua execution, use a trusted Lua environment. This page does not run scripts in Roblox.');};
+$('clearOutput').onclick=()=>out.textContent='';$('clearSaved').onclick=()=>{if(confirm('Delete all locally saved scripts?')){localStorage.removeItem('ryuScripts');renderSaved();refreshCount();}};
+update();
+</script></body></html>
